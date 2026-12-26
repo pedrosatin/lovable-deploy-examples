@@ -1,10 +1,19 @@
-# lovable-deploy-examples
+# Publicar um app feito com IA em domínio próprio
 
-Repositório público de exemplo para o tutorial **como publicar um app feito com IA (stack tipo Lovable) em domínio próprio**, via GitHub → Cloudflare / Vercel.
+Três apps de exemplo, já no ar, que mostram como levar um projeto com a stack do Lovable do GitHub para a Cloudflare ou a Vercel. Use a pasta que se parece com o seu projeto e compare a configuração.
 
-**Isto não é um export real do Lovable.** Os apps foram criados do zero com a mesma família de stack que o fluxo de publicação costuma receber: Vite + React (SPA) e TanStack Start (SSR). O passo Lovable → GitHub **não foi reproduzido** aqui; ele segue a [documentação oficial do Lovable (Git sync)](https://docs.lovable.dev/integrations/github).
+**Isto não é um export real do Lovable.** Os apps foram criados do zero com a mesma família de stack: Vite + React (SPA) e TanStack Start (SSR). O passo Lovable → GitHub **não foi reproduzido** aqui; ele segue a [documentação oficial do Lovable (Git sync)](https://docs.lovable.dev/integrations/github).
 
-## Apps
+| Seu projeto | Pasta | Veja no ar |
+| --- | --- | --- |
+| Vite + React, sem servidor (SPA) | [`spa/`](spa) | [Cloudflare Pages](https://demo-spa-cf.pedrosatin.com) e [Vercel](https://demo-spa-vercel.pedrosatin.com) |
+| TanStack Start na Cloudflare | [`ssr-cloudflare/`](ssr-cloudflare) | [Cloudflare Workers](https://demo-ssr-cf.pedrosatin.com) |
+| TanStack Start na Vercel | [`ssr-vercel/`](ssr-vercel) | [Vercel](https://demo-ssr-vercel.pedrosatin.com) |
+
+O domínio precisa ser registrado e renovado à parte. O plano Hobby da Vercel é para [uso pessoal não comercial](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage).
+
+<details>
+<summary>O que cada exemplo configura, e o erro 404 ao recarregar a página</summary>
 
 | Pasta | Stack | O que demonstra |
 | --- | --- | --- |
@@ -12,16 +21,10 @@ Repositório público de exemplo para o tutorial **como publicar um app feito co
 | `ssr-cloudflare/` | TanStack Start + `@cloudflare/vite-plugin` | SSR em **Cloudflare Workers** (não é Pages só estático). |
 | `ssr-vercel/` | TanStack Start + Nitro (`preset: "vercel"`) | SSR na Vercel com Nitro. O exemplo já inclui o preset da Vercel; não foi ensaiado um deploy com preset Cloudflare que falhasse antes. Um 404 também pode ter outras causas, como pasta raiz ou saída incorreta. |
 
-## Subdomínios de teste (pedrosatin.com)
+</details>
 
-| App | Provedor | Hostname |
-| --- | --- | --- |
-| SPA | Cloudflare Pages | `demo-spa-cf.pedrosatin.com` (Pages Active) |
-| SPA | Vercel | `demo-spa-vercel.pedrosatin.com` |
-| SSR | Cloudflare Workers | `demo-ssr-cf.pedrosatin.com` (Workers domain Active) |
-| SSR | Vercel | `demo-ssr-vercel.pedrosatin.com` |
-
-## Comandos locais
+<details>
+<summary>Gerar o build no seu computador</summary>
 
 ```bash
 # SPA
@@ -34,7 +37,10 @@ cd ssr-cloudflare && npm install && npm run build
 cd ssr-vercel && npm install && npm run build
 ```
 
-## Referências oficiais
+</details>
+
+<details>
+<summary>Documentação oficial do Lovable, da Cloudflare, do TanStack e da Vercel</summary>
 
 - Lovable Git sync: https://docs.lovable.dev/integrations/github
 - Lovable deploy externo: https://docs.lovable.dev/tips-tricks/external-deployment-hosting
@@ -45,4 +51,6 @@ cd ssr-vercel && npm install && npm run build
 - Nitro Vercel: https://nitro.build/deploy/providers/vercel
 - Vercel rewrites: https://vercel.com/docs/project-configuration#rewrites
 
-O domínio precisa ser registrado e renovado à parte. Vercel Hobby é para uso pessoal não comercial, conforme https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage.
+</details>
+
+Criado por [@pedrosatin](https://github.com/pedrosatin).
